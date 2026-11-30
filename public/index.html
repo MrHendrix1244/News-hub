@@ -12,9 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="News Hub">
 <meta name="theme-color" content="#0f1115">
+<meta name="referrer" content="no-referrer">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#14171c;--muted:#5d6573;--line:#e3e6eb;--accent:#0a6cff;--red:#d92d20;--redbg:#fdecea}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--text:#eef0f3;--muted:#98a0ad;--line:#262a32;--accent:#5b9dff;--red:#ff5c4d;--redbg:#2a1715}}
+:root{--bg:#f6f7f9;--card:#fff;--text:#14171c;--muted:#5d6573;--line:#e3e6eb;--accent:#0a6cff;--red:#d92d20;--redbg:#fdecea;--ph:#e3e6eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--text:#eef0f3;--muted:#98a0ad;--line:#262a32;--accent:#5b9dff;--red:#ff5c4d;--redbg:#2a1715;--ph:#232730}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 0;border-bottom:1px solid var(--line)}
@@ -24,22 +25,45 @@ h1{font-size:22px;margin:0;letter-spacing:-.02em}
 #refresh{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px}
 #refresh.spin{opacity:.5}
 nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:none;border:0;border-radius:999px;padding:7px 14px;font-size:14px;background:var(--card);color:var(--text);border:1px solid var(--line)}
+nav::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
+nav button{flex:none;border-radius:999px;padding:7px 14px;font-size:14px;background:var(--card);color:var(--text);border:1px solid var(--line)}
 nav button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 main{padding:12px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:720px;margin:0 auto}
+img{display:block;background:var(--ph);object-fit:cover}
 .breaking{background:var(--redbg);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;margin-bottom:14px}
 .breaking h2{color:var(--red);font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
-h2.sec{font-size:15px;margin:18px 0 6px;display:flex;justify-content:space-between}
+h2.sec{font-size:15px;margin:20px 0 6px;display:flex;justify-content:space-between;align-items:center}
 h2.sec button{border:0;background:none;color:var(--accent);font-size:14px}
-a.item{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:8px 0}
-.breaking a.item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;margin:0}
+a.item{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0}
+a.item .txt{flex:1;min-width:0}
+a.item img.th{width:92px;height:92px;border-radius:8px;flex:none}
+.breaking a.item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0;margin:0}
 .breaking a.item:first-of-type{border-top:0}
+.breaking a.item img.th{width:64px;height:64px}
+a.hero{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+a.hero img{width:100%;aspect-ratio:16/9}
+a.hero .txt{padding:11px 12px}
+a.hero .t{font-size:19px;line-height:1.3}
 .t{font-weight:600;font-size:16px}
 .s{font-size:13px;color:var(--muted);margin-top:3px}
 .sum{font-size:14px;color:var(--muted);margin-top:4px}
 .new{color:var(--red);font-weight:700}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
+.vid{flex:none;width:72%;max-width:300px;scroll-snap-align:start;border:0;padding:0;background:none;color:inherit;text-align:left;font:inherit}
+.vid .pic{position:relative;border-radius:10px;overflow:hidden}
+.vid img{width:100%;aspect-ratio:16/9}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play span{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.vid .play span::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid .t{font-size:14px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#player{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;flex-direction:column;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#player.open{display:flex}
+#player iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
+#player .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#fff}
+#player .bar .pt{font-size:15px;font-weight:600}
+#player button,#player a{color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;flex:none}
+#player .links{display:flex;justify-content:center;padding:14px}
 </style>
 </head>
 <body>
@@ -51,6 +75,11 @@ a.item{display:block;text-decoration:none;color:inherit;background:var(--card);b
   <nav id="tabs"></nav>
 </header>
 <main id="main"><div class="empty">Loading news…</div></main>
+<div id="player" role="dialog" aria-modal="true">
+  <div class="bar"><div class="pt" id="ptitle"></div><button id="pclose">✕ Close</button></div>
+  <iframe id="pframe" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="links"><a id="pyt" target="_blank" rel="noopener">Open in YouTube</a></div>
+</div>
 <script>
 const REFRESH_MS = 5 * 60 * 1000;
 let data = null, tab = 'top';
@@ -58,6 +87,7 @@ try { tab = localStorage.getItem('tab') || 'top'; } catch {}
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = (u) => /^https?:\/\//.test(u || '') ? u : '';
 const ago = (ts) => {
   if (!ts) return '';
   const m = Math.round((Date.now() - ts) / 60000);
@@ -66,18 +96,35 @@ const ago = (ts) => {
   const h = Math.round(m / 60);
   return h < 24 ? h + ' h ago' : Math.round(h / 24) + ' d ago';
 };
-const item = (i, withSummary) => {
-  const href = /^https?:\/\//.test(i.link) ? i.link : '#';
-  const fresh = Date.now() - i.ts < 60 * 60000 ? '<span class="new">NEW</span> · ' : '';
-  return `<a class="item" href="${esc(href)}" target="_blank" rel="noopener">
-    <div class="t">${esc(i.title)}</div>
-    ${withSummary && i.summary ? `<div class="sum">${esc(i.summary)}</div>` : ''}
-    <div class="s">${fresh}${esc(i.source)} · ${ago(i.ts)}</div></a>`;
-};
+const img = (src, cls) => safeUrl(src)
+  ? `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+const meta = (i) => `<div class="s">${Date.now() - i.ts < 3600e3 ? '<span class="new">NEW</span> · ' : ''}${[i.source, ago(i.ts)].filter(Boolean).map(esc).join(' · ')}</div>`;
+const link = (i) => esc(safeUrl(i.link) || '#');
+
+const item = (i, withSummary) => `<a class="item" href="${link(i)}" target="_blank" rel="noopener">
+  <div class="txt"><div class="t">${esc(i.title)}</div>
+  ${withSummary && i.summary ? `<div class="sum">${esc(i.summary)}</div>` : ''}${meta(i)}</div>${img(i.image, 'th')}</a>`;
+const hero = (i) => `<a class="hero" href="${link(i)}" target="_blank" rel="noopener">${img(i.image, '')}
+  <div class="txt"><div class="t">${esc(i.title)}</div>${i.summary ? `<div class="sum">${esc(i.summary)}</div>` : ''}${meta(i)}</div></a>`;
+
+function list(items, withSummary) {
+  // First story with a picture becomes the big headline
+  const h = items.findIndex((i) => i.image);
+  return items.map((i, k) => (k === h && k < 3 ? hero(i) : item(i, withSummary))).join('');
+}
+
+function videos(vs, title = 'Videos') {
+  if (!vs?.length) return '';
+  return `<h2 class="sec">▶ ${esc(title)}</h2><div class="strip">${vs.map((v) => `
+    <button class="vid" data-vid="${esc(v.id)}" data-title="${esc(v.title)}">
+      <div class="pic">${img(v.image, '')}<div class="play"><span></span></div></div>
+      <div class="t">${esc(v.title)}</div><div class="s">${esc(v.source)} · ${ago(v.ts)}</div>
+    </button>`).join('')}</div>`;
+}
 
 function renderTabs() {
-  const list = [{ id: 'top', name: 'Top' }, ...(data?.topics || [])];
-  $('#tabs').innerHTML = list.map((t) => `<button data-id="${esc(t.id)}" class="${t.id === tab ? 'on' : ''}">${esc(t.name)}</button>`).join('');
+  const tabs = [{ id: 'top', name: 'Top' }, ...(data?.topics || [])];
+  $('#tabs').innerHTML = tabs.map((t) => `<button data-id="${esc(t.id)}" class="${t.id === tab ? 'on' : ''}">${esc(t.name)}</button>`).join('');
 }
 
 function render() {
@@ -89,14 +136,20 @@ function render() {
     html += `<section class="breaking"><h2>● Breaking / latest</h2>${data.breaking.slice(0, tab === 'top' ? 5 : 3).map((i) => item(i)).join('')}</section>`;
   }
   if (tab === 'top') {
+    const seen = new Set();
+    const latest = data.topics.flatMap((t) => t.videos || []).filter((v) => !seen.has(v.id) && seen.add(v.id))
+      .sort((a, b) => b.ts - a.ts).slice(0, 10);
+    html += videos(latest, 'Latest videos');
     for (const t of data.topics) {
       if (!t.items.length) continue;
       html += `<h2 class="sec">${esc(t.name)} <button data-id="${esc(t.id)}">More ›</button></h2>`;
-      html += t.items.slice(0, 4).map((i) => item(i)).join('');
+      html += list(t.items.slice(0, 4));
     }
   } else {
     const t = data.topics.find((x) => x.id === tab);
-    html += t.items.length ? t.items.map((i) => item(i, true)).join('') : '<div class="empty">No stories in the last 48 hours.</div>';
+    const vs = videos(t.videos);
+    if (!t.items.length) html += vs + '<div class="empty">No stories in the last 48 hours.</div>';
+    else html += list(t.items.slice(0, 3), true) + vs + t.items.slice(3).map((i) => item(i, true)).join('');
   }
   $('#main').innerHTML = html || '<div class="empty">No stories yet.</div>';
   updateStatus();
@@ -112,7 +165,7 @@ async function load() {
     const res = await fetch('news.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
-    render();
+    if (!$('#player').classList.contains('open')) render();
   } catch (e) {
     $('#status').textContent = data ? 'Refresh failed · showing saved news' : 'Could not load news';
   } finally {
@@ -120,7 +173,22 @@ async function load() {
   }
 }
 
+function openVideo(id, title) {
+  if (!/^[\w-]{11}$/.test(id)) return;
+  $('#pframe').src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+  $('#ptitle').textContent = title;
+  $('#pyt').href = 'https://www.youtube.com/watch?v=' + id;
+  $('#player').classList.add('open');
+}
+function closeVideo() {
+  $('#pframe').src = 'about:blank';
+  $('#player').classList.remove('open');
+  render();
+}
+
 document.addEventListener('click', (e) => {
+  const v = e.target.closest('button[data-vid]');
+  if (v) return openVideo(v.dataset.vid, v.dataset.title);
   const b = e.target.closest('button[data-id]');
   if (!b) return;
   tab = b.dataset.id;
@@ -128,6 +196,7 @@ document.addEventListener('click', (e) => {
   render();
   window.scrollTo(0, 0);
 });
+$('#pclose').addEventListener('click', closeVideo);
 $('#refresh').addEventListener('click', load);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);

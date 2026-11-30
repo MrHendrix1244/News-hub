@@ -1,5 +1,5 @@
 {
-  "_help": "Edit topics here. 'q' = Google News search query (searches thousands of outlets). 'feeds' = direct RSS URLs. 'region' = nz or world.",
+  "_help": "Edit topics here. 'q' = news search query (Google News + Bing News). 'feeds' = direct RSS URLs. 'region' = nz or world. 'videos.channels' = YouTube @handle, channel id (UC...) or path like c/Name; 'videos.filter' = only videos whose title matches.",
   "breaking": {
     "maxAgeMinutes": 120,
     "q": [],
@@ -14,27 +14,64 @@
       "id": "football",
       "name": "Football",
       "q": [
-        { "query": "football OR soccer OR \"Premier League\" OR \"Champions League\"", "region": "world" },
-        { "query": "\"Auckland FC\" OR \"Wellington Phoenix\" OR \"All Whites\" OR \"Football Ferns\"", "region": "nz" }
+        {
+          "query": "football OR soccer OR \"Premier League\" OR \"Champions League\"",
+          "region": "world"
+        },
+        {
+          "query": "\"Auckland FC\" OR \"Wellington Phoenix\" OR \"All Whites\" OR \"Football Ferns\"",
+          "region": "nz"
+        }
       ],
-      "feeds": ["https://feeds.bbci.co.uk/sport/football/rss.xml"]
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "videos": {
+        "channels": [
+          "@skysportnz",
+          "@SkySportsFootball"
+        ],
+        "filter": "football|soccer|phoenix|auckland fc|all whites|football ferns|premier league|champions league|goal|highlights"
+      }
     },
     {
       "id": "eotc",
       "name": "EOTC",
       "q": [
-        { "query": "\"Ethiopian Orthodox\" OR Tewahedo OR \"Ethiopian church\"", "region": "world" }
+        {
+          "query": "\"Ethiopian Orthodox\" OR Tewahedo OR \"Ethiopian church\"",
+          "region": "world"
+        }
       ],
-      "feeds": []
+      "feeds": [],
+      "videos": {
+        "channels": [
+          "c/EOTCTV",
+          "UCOPkIM8se_ilBq_fap1djiw"
+        ]
+      }
     },
     {
       "id": "transport",
       "name": "Transport",
       "q": [
-        { "query": "\"Auckland Transport\" OR KiwiRail OR NZTA OR \"Waka Kotahi\" OR \"City Rail Link\" OR \"Air New Zealand\"", "region": "nz" },
-        { "query": "transport OR rail OR bus OR motorway OR airport New Zealand", "region": "nz" }
+        {
+          "query": "\"Auckland Transport\" OR KiwiRail OR NZTA OR \"Waka Kotahi\" OR \"City Rail Link\" OR \"Air New Zealand\"",
+          "region": "nz"
+        },
+        {
+          "query": "transport OR rail OR bus OR motorway OR airport New Zealand",
+          "region": "nz"
+        }
       ],
-      "feeds": []
+      "feeds": [],
+      "videos": {
+        "channels": [
+          "@1NewsNZ",
+          "UCp4OXwfZE1SaCQ4jRAuaoXQ"
+        ],
+        "filter": "transport|train|rail|bus|ferry|motorway|road|traffic|airport|flight|air new zealand|kiwirail|nzta|crash|petrol|fuel"
+      }
     },
     {
       "id": "nz",
@@ -44,22 +81,51 @@
         "https://news.google.com/rss?hl=en-NZ&gl=NZ&ceid=NZ:en",
         "https://www.rnz.co.nz/rss/national.xml",
         "https://www.rnz.co.nz/rss/political.xml"
-      ]
+      ],
+      "videos": {
+        "channels": [
+          "@1NewsNZ",
+          "UCp4OXwfZE1SaCQ4jRAuaoXQ"
+        ]
+      }
     },
     {
       "id": "auckland",
       "name": "Auckland",
-      "q": [{ "query": "Auckland", "region": "nz" }],
-      "feeds": []
+      "q": [
+        {
+          "query": "Auckland",
+          "region": "nz"
+        }
+      ],
+      "feeds": [],
+      "videos": {
+        "channels": [
+          "@1NewsNZ",
+          "UCp4OXwfZE1SaCQ4jRAuaoXQ"
+        ],
+        "filter": "auckland|tāmaki|tamaki"
+      }
     },
     {
       "id": "sports",
       "name": "Sports",
-      "q": [{ "query": "sport OR rugby OR cricket OR \"All Blacks\" OR \"Black Caps\" OR netball", "region": "nz" }],
+      "q": [
+        {
+          "query": "sport OR rugby OR cricket OR \"All Blacks\" OR \"Black Caps\" OR netball",
+          "region": "nz"
+        }
+      ],
       "feeds": [
         "https://www.rnz.co.nz/rss/sport.xml",
         "https://feeds.bbci.co.uk/sport/rss.xml"
-      ]
+      ],
+      "videos": {
+        "channels": [
+          "@skysportnz"
+        ]
+      }
     }
-  ]
+  ],
+  "siteUrl": "https://mrhendrix1244.github.io/News-hub/"
 }

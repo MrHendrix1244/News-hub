@@ -1,5 +1,5 @@
 // Network-first for everything; falls back to cache when offline.
-const CACHE = 'newshub-v1';
+const CACHE = 'newshub-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', (e) => {

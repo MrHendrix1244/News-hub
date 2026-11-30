@@ -5,6 +5,7 @@ Home-screen news app: Breaking, Football, EOTC, Transport, New Zealand, Auckland
 - `feeds.json` — topics and sources. Edit queries/feeds here.
 - `scripts/build-news.mjs` — fetches every feed, de-duplicates, writes `public/news.json`.
 - `.github/workflows/update-news.yml` — runs the script every ~10 min and publishes to GitHub Pages.
+- Pictures come from feed thumbnails, Bing News, or the article's preview image. Videos come from YouTube channel feeds (set per topic in `feeds.json`).
 - `public/` — the app (installable PWA). Auto-refreshes every 5 min and when reopened.
 
 ## Setup (one time)
