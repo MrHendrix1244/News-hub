@@ -32,7 +32,8 @@
           "@SkySportsFootball"
         ],
         "filter": "football|soccer|phoenix|auckland fc|all whites|football ferns|premier league|champions league|goal|highlights"
-      }
+      },
+      "emoji": "⚽"
     },
     {
       "id": "eotc",
@@ -49,7 +50,8 @@
           "c/EOTCTV",
           "UCOPkIM8se_ilBq_fap1djiw"
         ]
-      }
+      },
+      "emoji": "✝️"
     },
     {
       "id": "transport",
@@ -71,7 +73,8 @@
           "UCp4OXwfZE1SaCQ4jRAuaoXQ"
         ],
         "filter": "transport|train|rail|bus|ferry|motorway|road|traffic|airport|flight|air new zealand|kiwirail|nzta|crash|petrol|fuel"
-      }
+      },
+      "emoji": "🚆"
     },
     {
       "id": "nz",
@@ -87,7 +90,8 @@
           "@1NewsNZ",
           "UCp4OXwfZE1SaCQ4jRAuaoXQ"
         ]
-      }
+      },
+      "emoji": "🇳🇿"
     },
     {
       "id": "auckland",
@@ -105,7 +109,8 @@
           "UCp4OXwfZE1SaCQ4jRAuaoXQ"
         ],
         "filter": "auckland|tāmaki|tamaki"
-      }
+      },
+      "emoji": "🏙️"
     },
     {
       "id": "sports",
@@ -124,7 +129,97 @@
         "channels": [
           "@skysportnz"
         ]
+      },
+      "emoji": "🏉"
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "emoji": "🤖",
+      "q": [
+        {
+          "query": "\"artificial intelligence\" OR OpenAI OR Anthropic OR \"Google Gemini\" OR \"AI model\" OR ChatGPT OR Claude AI",
+          "region": "world"
+        },
+        {
+          "query": "\"artificial intelligence\" OR AI New Zealand",
+          "region": "nz"
+        }
+      ],
+      "feeds": [
+        "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "Tech",
+      "emoji": "💻",
+      "q": [
+        {
+          "query": "technology OR Apple OR Google OR Microsoft OR smartphone",
+          "region": "world"
+        }
+      ],
+      "feeds": [
+        "https://www.theverge.com/rss/index.xml",
+        "https://feeds.arstechnica.com/arstechnica/index",
+        "https://feeds.bbci.co.uk/news/technology/rss.xml"
+      ]
+    },
+    {
+      "id": "world",
+      "name": "World",
+      "emoji": "🌍",
+      "q": [],
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "https://www.aljazeera.com/xml/rss/all.xml",
+        "https://www.rnz.co.nz/rss/world.xml"
+      ],
+      "videos": {
+        "channels": [
+          "@BBCNews"
+        ]
       }
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "emoji": "📈",
+      "q": [
+        {
+          "query": "economy OR business OR \"Reserve Bank\" OR OCR OR NZX OR \"house prices\"",
+          "region": "nz"
+        }
+      ],
+      "feeds": [
+        "https://www.rnz.co.nz/rss/business.xml",
+        "https://feeds.bbci.co.uk/news/business/rss.xml"
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Science & Health",
+      "emoji": "🔬",
+      "q": [],
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+        "https://feeds.bbci.co.uk/news/health/rss.xml"
+      ]
+    },
+    {
+      "id": "ethiopia",
+      "name": "Ethiopia",
+      "emoji": "🇪🇹",
+      "default": false,
+      "q": [
+        {
+          "query": "Ethiopia OR \"Addis Ababa\" OR Ethiopian",
+          "region": "world"
+        }
+      ],
+      "feeds": []
     }
   ],
   "siteUrl": "https://mrhendrix1244.github.io/News-hub/"

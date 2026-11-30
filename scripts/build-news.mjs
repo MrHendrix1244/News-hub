@@ -6,7 +6,7 @@ const MAX_PER_TOPIC = 40;
 const MAX_AGE_H = 48;
 const VIDEO_MAX_AGE_D = 7;
 const VIDEOS_PER_TOPIC = 12;
-const OG_LOOKUPS_PER_TOPIC = 15;
+const OG_LOOKUPS_PER_TOPIC = 25;
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
 
 // ---------- helpers ----------
@@ -66,7 +66,7 @@ function findImage(b) {
     attr(b, /<img[^>]*src="([^"]+)"/i),
   ];
   let img = cands.find(isHttp) || '';
-  if (img.includes('bing.com/th')) img = img.replace(/&pid=News$/, '') + '&w=700&h=400&c=7';
+  if (img.includes('bing.com/th')) img = img.replace(/&pid=News$/, '') + '&w=800&h=600&c=7';
   img = img.replace(/(ichef\.bbci\.co\.uk\/(?:news|ace\/standard))\/\d+\//, '$1/640/');
   return img;
 }
@@ -181,7 +181,7 @@ const topics = cfg.topics.map((t) => {
       .filter((v) => v.ts >= cutoff && (!re || re.test(v.title)) && !seen.has(v.id) && seen.add(v.id))
       .sort((a, b) => b.ts - a.ts).slice(0, VIDEOS_PER_TOPIC);
   }
-  return { id: t.id, name: t.name, items, videos };
+  return { id: t.id, name: t.name, emoji: t.emoji || '', on: t.default !== false, items, videos };
 });
 
 // Fill missing images from article pages (top stories only)

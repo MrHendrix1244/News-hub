@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>News Hub</title>
+<meta name="description" content="Breaking news, football, EOTC, NZ, Auckland, transport, sport, AI and more — refreshed every few minutes.">
+<meta property="og:title" content="News Hub">
+<meta property="og:description" content="Top daily news in one app: NZ, Auckland, football, sport, AI, EOTC and more. Add it to your home screen.">
+<meta property="og:image" content="https://mrhendrix1244.github.io/News-hub/icon-512.png">
+<meta property="og:url" content="https://mrhendrix1244.github.io/News-hub/">
+<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -11,193 +17,475 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="News Hub">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#000000">
 <meta name="referrer" content="no-referrer">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#14171c;--muted:#5d6573;--line:#e3e6eb;--accent:#0a6cff;--red:#d92d20;--redbg:#fdecea;--ph:#e3e6eb}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--text:#eef0f3;--muted:#98a0ad;--line:#262a32;--accent:#5b9dff;--red:#ff5c4d;--redbg:#2a1715;--ph:#232730}}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 0;border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:22px;margin:0;letter-spacing:-.02em}
-#status{font-size:12px;color:var(--muted)}
-#refresh{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px}
-#refresh.spin{opacity:.5}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-nav::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
-nav button{flex:none;border-radius:999px;padding:7px 14px;font-size:14px;background:var(--card);color:var(--text);border:1px solid var(--line)}
-nav button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-main{padding:12px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:720px;margin:0 auto}
-img{display:block;background:var(--ph);object-fit:cover}
-.breaking{background:var(--redbg);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;margin-bottom:14px}
-.breaking h2{color:var(--red);font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
-h2.sec{font-size:15px;margin:20px 0 6px;display:flex;justify-content:space-between;align-items:center}
-h2.sec button{border:0;background:none;color:var(--accent);font-size:14px}
-a.item{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0}
-a.item .txt{flex:1;min-width:0}
-a.item img.th{width:92px;height:92px;border-radius:8px;flex:none}
-.breaking a.item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0;margin:0}
-.breaking a.item:first-of-type{border-top:0}
-.breaking a.item img.th{width:64px;height:64px}
-a.hero{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
-a.hero img{width:100%;aspect-ratio:16/9}
-a.hero .txt{padding:11px 12px}
-a.hero .t{font-size:19px;line-height:1.3}
-.t{font-weight:600;font-size:16px}
-.s{font-size:13px;color:var(--muted);margin-top:3px}
-.sum{font-size:14px;color:var(--muted);margin-top:4px}
-.new{color:var(--red);font-weight:700}
-.empty{color:var(--muted);text-align:center;padding:40px 0}
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
-.vid{flex:none;width:72%;max-width:300px;scroll-snap-align:start;border:0;padding:0;background:none;color:inherit;text-align:left;font:inherit}
-.vid .pic{position:relative;border-radius:10px;overflow:hidden}
-.vid img{width:100%;aspect-ratio:16/9}
-.vid .play{position:absolute;inset:0;display:grid;place-items:center}
-.vid .play span{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
-.vid .play span::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
-.vid .t{font-size:14px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#player{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;flex-direction:column;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+:root{--bg:#fff;--text:#0f1114;--muted:#6b7280;--line:#e6e8eb;--chip:#f1f3f5;--accent:#0a6cff;--red:#e5342a;
+  --ring:conic-gradient(from 210deg,#ff3d3d,#ff8a00,#ffd000,#ff8a00,#ff3d3d)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--text:#f5f5f5;--muted:#9aa0a8;--line:#24262b;--chip:#16181c;--accent:#5b9dff;--red:#ff4d42}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+img{display:block;object-fit:cover;background:var(--chip)}
+.wrap{max-width:560px;margin:0 auto}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:env(safe-area-inset-top) 0 0;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 16px}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.04em}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:-3px}
+.tools{display:flex;gap:18px}
+.tools .spin svg{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* stories row */
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 16px 10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.stories::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.bub{flex:none;width:70px;text-align:center;font-size:12px}
+.bub .ring{width:70px;height:70px;border-radius:50%;padding:3px;background:var(--line);position:relative}
+.bub.unseen .ring{background:var(--ring)}
+.bub.live .ring{background:var(--red)}
+.bub .in{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);overflow:hidden;background:var(--chip);display:grid;place-items:center;font-size:28px}
+.bub .in img{width:100%;height:100%}
+.bub .tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;border:2px solid var(--bg)}
+.bub .nm{margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* filter header + banner */
+.filter{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-weight:700;font-size:17px;border-bottom:1px solid var(--line)}
+.filter button{font-size:14px;color:var(--accent);font-weight:600}
+.banner{display:flex;gap:10px;align-items:center;margin:12px 16px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--red) 12%,transparent);text-align:left;width:calc(100% - 32px)}
+.banner b{color:var(--red);font-size:11px;letter-spacing:.06em;flex:none}
+.banner span{font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.newpill{position:fixed;top:calc(env(safe-area-inset-top) + 62px);left:50%;transform:translateX(-50%);z-index:11;background:var(--accent);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+.newpill.show{display:block}
+
+/* posts */
+.post{border-bottom:1px solid var(--line);padding-bottom:12px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.ph .who{flex:1;min-width:0;line-height:1.25}
+.ph .who b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .who span{font-size:12px;color:var(--muted)}
+.ph .tp{font-size:12px;font-weight:600;background:var(--chip);border-radius:999px;padding:4px 10px;flex:none}
+.media{display:block;position:relative;text-decoration:none}
+.media img{width:100%;aspect-ratio:4/3}
+.textcard{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:22px;color:#fff;font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.play i{width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.play i::after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.dur{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.acts{display:flex;align-items:center;gap:16px;padding:10px 14px 4px}
+.acts .sp{flex:1}
+.acts .saved svg{fill:currentColor}
+.acts .read{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
+.cap{padding:2px 14px;font-size:15px}
+.cap b{font-weight:700}
+.cap .sum{color:var(--muted);margin-top:3px;font-size:14px}
+.new{color:var(--red);font-weight:800;font-size:11px;letter-spacing:.05em;margin-right:4px}
+.more{display:block;width:100%;padding:22px;color:var(--muted);text-align:center}
+.empty{color:var(--muted);text-align:center;padding:60px 24px}
+
+/* video grid */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.vgrid button{position:relative;text-align:left}
+.vgrid img{width:100%;aspect-ratio:9/12}
+.vgrid .vt{position:absolute;left:0;right:0;bottom:0;padding:24px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:12px;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vgrid .play i{width:40px;height:40px}.vgrid .play i::after{border-width:8px 0 8px 13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
+.chips button{flex:none;padding:7px 14px;border-radius:999px;background:var(--chip);font-weight:600;font-size:14px}
+.chips button.on{background:var(--text);color:var(--bg)}
+
+/* topics settings */
+.sect{padding:18px 16px 6px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row .em{font-size:24px;width:34px;text-align:center}
+.row .nm{flex:1;font-weight:600}
+.row .nm span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.sw{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;transition:.2s;flex:none;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw:checked{background:#22c55e}.sw:checked::after{left:23px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 16px;padding:14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;width:calc(100% - 32px)}
+.note{padding:0 16px 20px;color:var(--muted);font-size:13px}
+
+/* bottom tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .wrap{display:flex;justify-content:space-around;height:52px;align-items:center}
+.tabbar button{padding:8px 18px;color:var(--muted)}
+.tabbar button.on{color:var(--text)}
+.tabbar button.on svg{stroke-width:2.6}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
+
+/* story viewer */
+#story{position:fixed;inset:0;z-index:30;background:#000;color:#fff;display:none;user-select:none;-webkit-user-select:none}
+#story.open{display:block}
+#story .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+#story .bgtext{position:absolute;inset:0}
+#story .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 22%,transparent 45%,rgba(0,0,0,.9))}
+#story .bars{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:flex;gap:4px;z-index:2}
+#story .bars div{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+#story .bars div i{display:block;height:100%;width:0;background:#fff}
+#story .bars div.done i{width:100%}
+#story .bars div.cur i{animation:fill var(--dur) linear forwards}
+#story.paused .bars div.cur i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+#story .head{position:absolute;top:calc(env(safe-area-inset-top) + 20px);left:12px;right:8px;display:flex;align-items:center;gap:10px;z-index:3}
+#story .head .em{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px}
+#story .head b{flex:1}
+#story .head button{padding:6px}
+#story .tap{position:absolute;top:80px;bottom:200px;z-index:2}
+#story .tapL{left:0;width:35%}#story .tapR{right:0;width:65%}
+#story .body{position:absolute;left:0;right:0;bottom:0;padding:0 18px calc(env(safe-area-inset-bottom) + 22px);z-index:3}
+#story .src{font-size:13px;opacity:.85;margin-bottom:6px}
+#story h3{font-size:25px;line-height:1.2;margin:0 0 16px;letter-spacing:-.01em}
+#story .btns{display:flex;gap:10px}
+#story .btns a,#story .btns button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none}
+#story .btns button{flex:none;width:52px;background:rgba(255,255,255,.2);color:#fff}
+#story .btns svg{width:22px;height:22px}
+
+/* video player */
+#player{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);color:#fff}
 #player.open{display:flex}
 #player iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
-#player .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#fff}
-#player .bar .pt{font-size:15px;font-weight:600}
-#player button,#player a{color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;flex:none}
-#player .links{display:flex;justify-content:center;padding:14px}
+#player .pbar{display:flex;align-items:center;gap:12px;padding:12px 16px}
+#player .pbar b{flex:1;font-size:15px}
+#player .pacts{display:flex;justify-content:center;gap:10px;padding:16px}
+#player .pacts a,#player .pacts button{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:600;display:flex;gap:8px;align-items:center}
+#player svg{width:20px;height:20px}
+
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
 </style>
 </head>
 <body>
-<header>
-  <div class="top">
-    <div><h1>News Hub</h1><div id="status">Loading…</div></div>
-    <button id="refresh" aria-label="Refresh">↻ Refresh</button>
+<div class="topbar"><div class="wrap">
+  <div class="logo">News Hub<small id="status">Loading…</small></div>
+  <div class="tools">
+    <button id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+    <button id="shareApp" aria-label="Share this app"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
   </div>
-  <nav id="tabs"></nav>
-</header>
-<main id="main"><div class="empty">Loading news…</div></main>
-<div id="player" role="dialog" aria-modal="true">
-  <div class="bar"><div class="pt" id="ptitle"></div><button id="pclose">✕ Close</button></div>
-  <iframe id="pframe" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-  <div class="links"><a id="pyt" target="_blank" rel="noopener">Open in YouTube</a></div>
-</div>
-<script>
-const REFRESH_MS = 5 * 60 * 1000;
-let data = null, tab = 'top';
-try { tab = localStorage.getItem('tab') || 'top'; } catch {}
+</div></div>
+<button class="newpill" id="newpill">↑ New stories</button>
+<main class="wrap" id="main"><div class="empty">Loading news…</div></main>
+<nav class="tabbar"><div class="wrap" id="tabbar">
+  <button data-view="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
+  <button data-view="videos" aria-label="Videos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l6-3.5z"/></svg></button>
+  <button data-view="saved" aria-label="Saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+  <button data-view="topics" aria-label="Topics"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+</div></nav>
 
+<div id="story" role="dialog" aria-modal="true">
+  <div class="bgtext" id="sText"></div>
+  <img class="bg" id="sImg" alt="" referrerpolicy="no-referrer">
+  <div class="shade"></div>
+  <div class="bars" id="sBars"></div>
+  <div class="head"><div class="em" id="sEm"></div><b id="sName"></b><button id="sClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="tap tapL" id="sPrev"></div><div class="tap tapR" id="sNext"></div>
+  <div class="body">
+    <div class="src" id="sSrc"></div>
+    <h3 id="sTitle"></h3>
+    <div class="btns"><a id="sRead" target="_blank" rel="noopener">Read story</a>
+      <button id="sSave" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+      <button id="sShare" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button></div>
+  </div>
+</div>
+
+<div id="player" role="dialog" aria-modal="true">
+  <div class="pbar"><b id="pTitle"></b><button id="pClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <iframe id="pFrame" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="pacts"><button id="pShare"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Share</button><a id="pYt" target="_blank" rel="noopener">Open in YouTube</a></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const REFRESH_MS = 5 * 60 * 1000, STORY_MS = 6000, PAGE = 20;
+const APP_URL = location.origin + location.pathname.replace(/index\.html$/, '');
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = (u) => /^https?:\/\//.test(u || '') ? u : '';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('nh_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('nh_' + k, JSON.stringify(v)); } catch {} },
+};
+const ICON = {
+  save: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+  share: '<svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>',
+};
+
+let data = null, view = 'home', filter = null, shown = PAGE, vfilter = 'all', pending = null;
+let saved = store.get('saved', []);          // array of items
+let seen = store.get('seen', {});            // topic id -> newest ts seen
+let prefs = store.get('topics', {});         // topic id -> true/false (overrides default)
+const reg = new Map();                       // key -> item, for buttons
+
 const ago = (ts) => {
   if (!ts) return '';
   const m = Math.round((Date.now() - ts) / 60000);
-  if (m < 1) return 'just now';
-  if (m < 60) return m + ' min ago';
-  const h = Math.round(m / 60);
-  return h < 24 ? h + ' h ago' : Math.round(h / 24) + ' d ago';
+  if (m < 1) return 'now'; if (m < 60) return m + 'm';
+  const h = Math.round(m / 60); return h < 24 ? h + 'h' : Math.round(h / 24) + 'd';
 };
-const img = (src, cls) => safeUrl(src)
-  ? `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
-const meta = (i) => `<div class="s">${Date.now() - i.ts < 3600e3 ? '<span class="new">NEW</span> · ' : ''}${[i.source, ago(i.ts)].filter(Boolean).map(esc).join(' · ')}</div>`;
-const link = (i) => esc(safeUrl(i.link) || '#');
+const hue = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const grad = (s) => `linear-gradient(135deg,hsl(${hue(s)} 70% 42%),hsl(${(hue(s) + 50) % 360} 75% 30%))`;
+const keyOf = (i) => i.id ? 'v:' + i.id : i.link;
+const isOn = (t) => prefs[t.id] ?? t.on !== false;
+const topics = () => (data?.topics || []).filter(isOn);
+const isSaved = (i) => saved.some((s) => keyOf(s) === keyOf(i));
+const imgTag = (src, cls = '', attrs = '') => safeUrl(src)
+  ? `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ${attrs}>` : '';
 
-const item = (i, withSummary) => `<a class="item" href="${link(i)}" target="_blank" rel="noopener">
-  <div class="txt"><div class="t">${esc(i.title)}</div>
-  ${withSummary && i.summary ? `<div class="sum">${esc(i.summary)}</div>` : ''}${meta(i)}</div>${img(i.image, 'th')}</a>`;
-const hero = (i) => `<a class="hero" href="${link(i)}" target="_blank" rel="noopener">${img(i.image, '')}
-  <div class="txt"><div class="t">${esc(i.title)}</div>${i.summary ? `<div class="sum">${esc(i.summary)}</div>` : ''}${meta(i)}</div></a>`;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
 
-function list(items, withSummary) {
-  // First story with a picture becomes the big headline
-  const h = items.findIndex((i) => i.image);
-  return items.map((i, k) => (k === h && k < 3 ? hero(i) : item(i, withSummary))).join('');
+async function share(title, url) {
+  if (!safeUrl(url)) return;
+  if (navigator.share) { try { await navigator.share({ title, text: title, url }); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { prompt('Copy this link', url); }
 }
 
-function videos(vs, title = 'Videos') {
-  if (!vs?.length) return '';
-  return `<h2 class="sec">▶ ${esc(title)}</h2><div class="strip">${vs.map((v) => `
-    <button class="vid" data-vid="${esc(v.id)}" data-title="${esc(v.title)}">
-      <div class="pic">${img(v.image, '')}<div class="play"><span></span></div></div>
-      <div class="t">${esc(v.title)}</div><div class="s">${esc(v.source)} · ${ago(v.ts)}</div>
-    </button>`).join('')}</div>`;
+function toggleSave(i) {
+  if (isSaved(i)) { saved = saved.filter((s) => keyOf(s) !== keyOf(i)); toast('Removed from saved'); }
+  else { saved.unshift(i); saved = saved.slice(0, 200); toast('Saved'); }
+  store.set('saved', saved);
 }
 
-function renderTabs() {
-  const tabs = [{ id: 'top', name: 'Top' }, ...(data?.topics || [])];
-  $('#tabs').innerHTML = tabs.map((t) => `<button data-id="${esc(t.id)}" class="${t.id === tab ? 'on' : ''}">${esc(t.name)}</button>`).join('');
+// ---------- posts ----------
+function post(i) {
+  reg.set(keyOf(i), i);
+  const k = esc(keyOf(i)), video = !!i.id;
+  const fresh = Date.now() - i.ts < 3600e3 ? '<span class="new">NEW</span>' : '';
+  const media = video
+    ? `<button class="media" data-play="${k}" style="width:100%">${imgTag(i.image)}<div class="play"><i></i></div></button>`
+    : `<a class="media" href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener">${
+        safeUrl(i.image) ? imgTag(i.image, '', `onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'textcard',style:'background:${grad(i.source)}',textContent:this.dataset.t}))" data-t="${esc(i.title)}"`)
+        : `<div class="textcard" style="background:${grad(i.source || i.title)}">${esc(i.title)}</div>`}</a>`;
+  return `<article class="post">
+    <div class="ph"><div class="av" style="background:${grad(i.source)}">${esc((i.source || '?').trim()[0]?.toUpperCase())}</div>
+      <div class="who"><b>${esc(i.source || 'News')}</b><span>${ago(i.ts)} ago</span></div>
+      ${i.topic ? `<button class="tp" data-topic="${esc(i.topic.id)}">${esc(i.topic.emoji)} ${esc(i.topic.name)}</button>` : ''}</div>
+    ${media}
+    <div class="acts">
+      <button data-save="${k}" class="${isSaved(i) ? 'saved' : ''}" aria-label="Save">${ICON.save}</button>
+      <button data-share="${k}" aria-label="Share">${ICON.share}</button>
+      <span class="sp"></span>
+      ${video ? `<button class="read" data-play="${k}">Watch ›</button>` : `<a class="read" href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener">Read ›</a>`}
+    </div>
+    <div class="cap">${fresh}<b>${esc(i.title)}</b>${i.summary ? `<div class="sum">${esc(i.summary)}</div>` : ''}</div>
+  </article>`;
 }
 
+function feedItems() {
+  const ts = filter ? topics().filter((t) => t.id === filter) : topics();
+  const seenK = new Set(), out = [];
+  for (const t of ts) for (const i of t.items) {
+    const k = i.link; if (seenK.has(k)) continue; seenK.add(k);
+    out.push({ ...i, topic: { id: t.id, name: t.name, emoji: t.emoji } });
+  }
+  out.sort((a, b) => b.ts - a.ts);
+  // Mix in videos: one after every 4 stories
+  const vids = [];
+  for (const t of ts) for (const v of t.videos || []) if (!seenK.has('v:' + v.id)) { seenK.add('v:' + v.id); vids.push({ ...v, topic: { id: t.id, name: t.name, emoji: t.emoji } }); }
+  vids.sort((a, b) => b.ts - a.ts);
+  const mixed = [];
+  out.forEach((p, n) => { mixed.push(p); if (n % 4 === 3 && vids.length) mixed.push(vids.shift()); });
+  return mixed.concat(vids.slice(0, 3));
+}
+
+// ---------- stories row ----------
+function storyGroups() {
+  const g = [];
+  if (data.breaking?.length && !filter) g.push({ id: 'breaking', name: 'Breaking', emoji: '🔴', items: data.breaking.slice(0, 10), live: true });
+  for (const t of topics()) if (t.items.length) g.push({ id: t.id, name: t.name, emoji: t.emoji, items: t.items.slice(0, 10) });
+  return g;
+}
+function storiesRow() {
+  return `<div class="stories">${storyGroups().map((g) => {
+    const cover = g.items.find((i) => i.image)?.image;
+    const unseen = (g.items[0]?.ts || 0) > (seen[g.id] || 0);
+    return `<button class="bub ${unseen ? 'unseen' : ''} ${g.live && unseen ? 'live' : ''}" data-story="${esc(g.id)}">
+      <div class="ring"><div class="in">${cover ? imgTag(cover, '', 'onerror="this.remove()"') : ''}${cover ? '' : esc(g.emoji)}</div>${g.live ? '<span class="tag">LIVE</span>' : ''}</div>
+      <div class="nm">${esc(g.name)}</div></button>`;
+  }).join('')}</div>`;
+}
+
+// ---------- views ----------
 function render() {
   if (!data) return;
-  if (tab !== 'top' && !data.topics.some((t) => t.id === tab)) tab = 'top';
-  renderTabs();
-  let html = '';
-  if (data.breaking?.length) {
-    html += `<section class="breaking"><h2>● Breaking / latest</h2>${data.breaking.slice(0, tab === 'top' ? 5 : 3).map((i) => item(i)).join('')}</section>`;
-  }
-  if (tab === 'top') {
-    const seen = new Set();
-    const latest = data.topics.flatMap((t) => t.videos || []).filter((v) => !seen.has(v.id) && seen.add(v.id))
-      .sort((a, b) => b.ts - a.ts).slice(0, 10);
-    html += videos(latest, 'Latest videos');
-    for (const t of data.topics) {
-      if (!t.items.length) continue;
-      html += `<h2 class="sec">${esc(t.name)} <button data-id="${esc(t.id)}">More ›</button></h2>`;
-      html += list(t.items.slice(0, 4));
+  reg.clear();
+  document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.view === view));
+  let h = '';
+  if (view === 'home') {
+    h += storiesRow();
+    const t = filter && data.topics.find((x) => x.id === filter);
+    if (t) h += `<div class="filter">${esc(t.emoji)} ${esc(t.name)}<button data-clear>Show all</button></div>`;
+    else if (data.breaking?.[0]) {
+      const b = data.breaking[0];
+      h += `<button class="banner" data-story="breaking"><b>● BREAKING</b><span>${esc(b.title)}</span></button>`;
     }
-  } else {
-    const t = data.topics.find((x) => x.id === tab);
-    const vs = videos(t.videos);
-    if (!t.items.length) html += vs + '<div class="empty">No stories in the last 48 hours.</div>';
-    else html += list(t.items.slice(0, 3), true) + vs + t.items.slice(3).map((i) => item(i, true)).join('');
+    const items = feedItems();
+    h += items.slice(0, shown).map(post).join('') || '<div class="empty">No stories right now. Turn on more topics in the Topics tab.</div>';
+    if (items.length > shown) h += '<button class="more" id="more">Loading more…</button>';
+  } else if (view === 'videos') {
+    const ts = topics().filter((t) => t.videos?.length);
+    h += `<div class="chips"><button data-vf="all" class="${vfilter === 'all' ? 'on' : ''}">All</button>${ts.map((t) =>
+      `<button data-vf="${esc(t.id)}" class="${vfilter === t.id ? 'on' : ''}">${esc(t.emoji)} ${esc(t.name)}</button>`).join('')}</div>`;
+    const s = new Set();
+    const vids = ts.filter((t) => vfilter === 'all' || t.id === vfilter).flatMap((t) => t.videos)
+      .filter((v) => !s.has(v.id) && s.add(v.id)).sort((a, b) => b.ts - a.ts);
+    vids.forEach((v) => reg.set(keyOf(v), v));
+    h += vids.length ? `<div class="vgrid">${vids.map((v) => `<button data-play="${esc(keyOf(v))}">${imgTag(v.image)}<div class="play"><i></i></div><div class="vt">${esc(v.title)}</div></button>`).join('')}</div>`
+      : '<div class="empty">No new videos this week.</div>';
+  } else if (view === 'saved') {
+    h += saved.length ? saved.map(post).join('') : '<div class="empty">Nothing saved yet.<br>Tap the bookmark on any story to keep it here.</div>';
+  } else if (view === 'topics') {
+    h += '<div class="sect">Your topics</div>';
+    h += data.topics.map((t) => `<label class="row"><div class="em">${esc(t.emoji)}</div>
+      <div class="nm">${esc(t.name)}<span>${t.items.length} stor${t.items.length === 1 ? "y" : "ies"}${t.videos?.length ? ` · ${t.videos.length} video${t.videos.length === 1 ? "" : "s"}` : ''}</span></div>
+      <input type="checkbox" class="sw" data-pref="${esc(t.id)}" ${isOn(t) ? 'checked' : ''}></label>`).join('');
+    h += `<button class="bigbtn" id="shareApp2">${ICON.share} Share News Hub with friends</button>
+      <div class="note">Anyone with the link can open it and add it to their home screen (iPhone: Safari → Share → Add to Home Screen. Android: Chrome → ⋮ → Install app). Topic choices and saved stories stay on each person's phone.<br><br>News refreshes about every 10 minutes from Google News, Bing News, RNZ, BBC and more.</div>`;
   }
-  $('#main').innerHTML = html || '<div class="empty">No stories yet.</div>';
+  $('#main').innerHTML = h;
   updateStatus();
+  observeMore();
 }
 
+let io;
+function observeMore() {
+  io?.disconnect();
+  const m = $('#more'); if (!m) return;
+  io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { shown += PAGE; const y = scrollY; render(); scrollTo(0, y); } }, { rootMargin: '600px' });
+  io.observe(m);
+}
+
+function setView(v) { view = v; shown = PAGE; render(); scrollTo(0, 0); }
+
+// ---------- story viewer ----------
+let S = null; // {groups, g, i, timer}
+function openStory(id) {
+  const groups = storyGroups();
+  const g = groups.findIndex((x) => x.id === id);
+  if (g < 0) return;
+  S = { groups, g, i: 0 };
+  $('#story').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  showStory();
+}
+function showStory() {
+  const grp = S.groups[S.g], it = grp.items[S.i];
+  $('#story').classList.remove('paused');
+  seen[grp.id] = Math.max(seen[grp.id] || 0, grp.items[0].ts); store.set('seen', seen);
+  $('#sBars').innerHTML = grp.items.map((_, n) => `<div class="${n < S.i ? 'done' : n === S.i ? 'cur' : ''}"><i></i></div>`).join('');
+  $('#story').style.setProperty('--dur', STORY_MS + 'ms');
+  $('#sEm').textContent = grp.emoji; $('#sName').textContent = grp.name;
+  $('#sSrc').textContent = [it.source, ago(it.ts) && ago(it.ts) + ' ago'].filter(Boolean).join(' · ');
+  $('#sTitle').textContent = it.title;
+  $('#sRead').href = safeUrl(it.link) || '#';
+  $('#sSave').classList.toggle('saved', isSaved(it));
+  $('#sSave svg').style.fill = isSaved(it) ? '#fff' : 'none';
+  const im = $('#sImg');
+  if (safeUrl(it.image)) { im.style.display = ''; im.src = it.image; im.onerror = () => { im.style.display = 'none'; }; }
+  else { im.style.display = 'none'; im.removeAttribute('src'); }
+  $('#sText').style.background = grad(it.source || it.title);
+  clearTimeout(S.timer); S.timer = setTimeout(nextStory, STORY_MS);
+  // Preload next image
+  const nx = grp.items[S.i + 1]; if (nx?.image) new Image().src = nx.image;
+}
+function nextStory() {
+  if (!S) return;
+  if (S.i < S.groups[S.g].items.length - 1) S.i++;
+  else if (S.g < S.groups.length - 1) { S.g++; S.i = 0; }
+  else return closeStory();
+  showStory();
+}
+function prevStory() {
+  if (S.i > 0) S.i--; else if (S.g > 0) { S.g--; S.i = 0; }
+  showStory();
+}
+function closeStory() {
+  if (!S) return;
+  clearTimeout(S.timer); S = null;
+  $('#story').classList.remove('open', 'paused');
+  document.body.style.overflow = '';
+  if (pending) applyPending(); else render();
+}
+function pauseStory(on) {
+  if (!S) return;
+  $('#story').classList.toggle('paused', on);
+  clearTimeout(S.timer);
+  if (!on) S.timer = setTimeout(nextStory, STORY_MS / 2);
+}
+$('#sNext').addEventListener('click', nextStory);
+$('#sPrev').addEventListener('click', prevStory);
+$('#sClose').addEventListener('click', closeStory);
+$('#sShare').addEventListener('click', () => { const it = S.groups[S.g].items[S.i]; pauseStory(true); share(it.title, it.link).finally(() => pauseStory(false)); });
+$('#sSave').addEventListener('click', () => { const it = S.groups[S.g].items[S.i]; toggleSave(it); $('#sSave svg').style.fill = isSaved(it) ? '#fff' : 'none'; });
+$('#sRead').addEventListener('click', () => pauseStory(true));
+// Hold to pause, swipe down to close
+let touchY = 0, holdT;
+$('#story').addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; holdT = setTimeout(() => pauseStory(true), 250); }, { passive: true });
+$('#story').addEventListener('touchend', (e) => {
+  clearTimeout(holdT);
+  if (e.changedTouches[0].clientY - touchY > 90) return closeStory();
+  if ($('#story').classList.contains('paused') && S) { pauseStory(false); e.preventDefault(); }
+});
+
+// ---------- video player ----------
+function openVideo(v) {
+  if (!/^[\w-]{11}$/.test(v.id)) return;
+  $('#pFrame').src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0`;
+  $('#pTitle').textContent = v.title;
+  $('#pYt').href = 'https://www.youtube.com/watch?v=' + v.id;
+  $('#pShare').onclick = () => share(v.title, 'https://www.youtube.com/watch?v=' + v.id);
+  $('#player').classList.add('open');
+}
+$('#pClose').addEventListener('click', () => { $('#pFrame').src = 'about:blank'; $('#player').classList.remove('open'); });
+
+// ---------- clicks ----------
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button,input');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.view) return setView(d.view);
+  if (d.story) return openStory(d.story);
+  if (d.topic) { filter = d.topic; view = 'home'; shown = PAGE; render(); scrollTo(0, 0); return; }
+  if ('clear' in d) { filter = null; shown = PAGE; render(); return; }
+  if (d.play) { const v = reg.get(d.play); if (v) openVideo(v); return; }
+  if (d.share) { const i = reg.get(d.share); if (i) share(i.title, i.link); return; }
+  if (d.save) { const i = reg.get(d.save); if (i) { toggleSave(i); t.classList.toggle('saved', isSaved(i)); if (view === 'saved') render(); } return; }
+  if (d.vf) { vfilter = d.vf; render(); return; }
+  if (d.pref) { prefs[d.pref] = t.checked; store.set('topics', prefs); return; }
+  if (t.id === 'shareApp2') share('News Hub – top daily news', APP_URL);
+});
+$('#shareApp').addEventListener('click', () => share('News Hub – top daily news', APP_URL));
+$('#refresh').addEventListener('click', () => load(true));
+$('#newpill').addEventListener('click', () => applyPending(true));
+
+// ---------- data ----------
 function updateStatus() {
-  if (data) $('#status').textContent = 'Updated ' + ago(data.updated) + (navigator.onLine ? '' : ' · offline');
+  if (data) $('#status').textContent = 'Updated ' + (ago(data.updated) === 'now' ? 'just now' : ago(data.updated) + ' ago') + (navigator.onLine ? '' : ' · offline');
 }
-
-async function load() {
+function applyPending(top) {
+  if (pending) data = pending; pending = null;
+  $('#newpill').classList.remove('show');
+  render(); if (top) scrollTo({ top: 0, behavior: 'smooth' });
+}
+async function load(manual) {
   $('#refresh').classList.add('spin');
   try {
     const res = await fetch('news.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status);
-    data = await res.json();
-    if (!$('#player').classList.contains('open')) render();
+    const next = await res.json();
+    const busy = S || $('#player').classList.contains('open');
+    if (!data || manual) { data = next; pending = null; if (!busy) { render(); if (manual) scrollTo({ top: 0, behavior: 'smooth' }); } }
+    else if (next.updated !== data.updated) {
+      // Don't jump the feed while someone is reading: offer a "new stories" pill instead
+      if (scrollY < 150 && !busy && view === 'home') { data = next; render(); }
+      else { pending = next; if (view === 'home') $('#newpill').classList.add('show'); }
+    }
   } catch (e) {
-    $('#status').textContent = data ? 'Refresh failed · showing saved news' : 'Could not load news';
-  } finally {
-    $('#refresh').classList.remove('spin');
-  }
+    $('#status').textContent = data ? 'Offline · showing saved news' : 'Could not load news';
+  } finally { $('#refresh').classList.remove('spin'); }
 }
-
-function openVideo(id, title) {
-  if (!/^[\w-]{11}$/.test(id)) return;
-  $('#pframe').src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
-  $('#ptitle').textContent = title;
-  $('#pyt').href = 'https://www.youtube.com/watch?v=' + id;
-  $('#player').classList.add('open');
-}
-function closeVideo() {
-  $('#pframe').src = 'about:blank';
-  $('#player').classList.remove('open');
-  render();
-}
-
-document.addEventListener('click', (e) => {
-  const v = e.target.closest('button[data-vid]');
-  if (v) return openVideo(v.dataset.vid, v.dataset.title);
-  const b = e.target.closest('button[data-id]');
-  if (!b) return;
-  tab = b.dataset.id;
-  try { localStorage.setItem('tab', tab); } catch {}
-  render();
-  window.scrollTo(0, 0);
-});
-$('#pclose').addEventListener('click', closeVideo);
-$('#refresh').addEventListener('click', load);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);
 setInterval(updateStatus, 30000);
