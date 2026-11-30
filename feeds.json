@@ -1,0 +1,65 @@
+{
+  "_help": "Edit topics here. 'q' = Google News search query (searches thousands of outlets). 'feeds' = direct RSS URLs. 'region' = nz or world.",
+  "breaking": {
+    "maxAgeMinutes": 120,
+    "q": [],
+    "feeds": [
+      "https://news.google.com/rss?hl=en-NZ&gl=NZ&ceid=NZ:en",
+      "https://www.rnz.co.nz/rss/national.xml",
+      "https://feeds.bbci.co.uk/news/world/rss.xml"
+    ]
+  },
+  "topics": [
+    {
+      "id": "football",
+      "name": "Football",
+      "q": [
+        { "query": "football OR soccer OR \"Premier League\" OR \"Champions League\"", "region": "world" },
+        { "query": "\"Auckland FC\" OR \"Wellington Phoenix\" OR \"All Whites\" OR \"Football Ferns\"", "region": "nz" }
+      ],
+      "feeds": ["https://feeds.bbci.co.uk/sport/football/rss.xml"]
+    },
+    {
+      "id": "eotc",
+      "name": "EOTC",
+      "q": [
+        { "query": "\"Ethiopian Orthodox\" OR Tewahedo OR \"Ethiopian church\"", "region": "world" }
+      ],
+      "feeds": []
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "q": [
+        { "query": "\"Auckland Transport\" OR KiwiRail OR NZTA OR \"Waka Kotahi\" OR \"City Rail Link\" OR \"Air New Zealand\"", "region": "nz" },
+        { "query": "transport OR rail OR bus OR motorway OR airport New Zealand", "region": "nz" }
+      ],
+      "feeds": []
+    },
+    {
+      "id": "nz",
+      "name": "New Zealand",
+      "q": [],
+      "feeds": [
+        "https://news.google.com/rss?hl=en-NZ&gl=NZ&ceid=NZ:en",
+        "https://www.rnz.co.nz/rss/national.xml",
+        "https://www.rnz.co.nz/rss/political.xml"
+      ]
+    },
+    {
+      "id": "auckland",
+      "name": "Auckland",
+      "q": [{ "query": "Auckland", "region": "nz" }],
+      "feeds": []
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "q": [{ "query": "sport OR rugby OR cricket OR \"All Blacks\" OR \"Black Caps\" OR netball", "region": "nz" }],
+      "feeds": [
+        "https://www.rnz.co.nz/rss/sport.xml",
+        "https://feeds.bbci.co.uk/sport/rss.xml"
+      ]
+    }
+  ]
+}

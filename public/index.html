@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>News Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="News Hub">
+<meta name="theme-color" content="#0f1115">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#14171c;--muted:#5d6573;--line:#e3e6eb;--accent:#0a6cff;--red:#d92d20;--redbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--text:#eef0f3;--muted:#98a0ad;--line:#262a32;--accent:#5b9dff;--red:#ff5c4d;--redbg:#2a1715}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}
+#status{font-size:12px;color:var(--muted)}
+#refresh{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px}
+#refresh.spin{opacity:.5}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:0;border-radius:999px;padding:7px 14px;font-size:14px;background:var(--card);color:var(--text);border:1px solid var(--line)}
+nav button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+main{padding:12px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:720px;margin:0 auto}
+.breaking{background:var(--redbg);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.breaking h2{color:var(--red);font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+h2.sec{font-size:15px;margin:18px 0 6px;display:flex;justify-content:space-between}
+h2.sec button{border:0;background:none;color:var(--accent);font-size:14px}
+a.item{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:8px 0}
+.breaking a.item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;margin:0}
+.breaking a.item:first-of-type{border-top:0}
+.t{font-weight:600;font-size:16px}
+.s{font-size:13px;color:var(--muted);margin-top:3px}
+.sum{font-size:14px;color:var(--muted);margin-top:4px}
+.new{color:var(--red);font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>News Hub</h1><div id="status">Loading…</div></div>
+    <button id="refresh" aria-label="Refresh">↻ Refresh</button>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"><div class="empty">Loading news…</div></main>
+<script>
+const REFRESH_MS = 5 * 60 * 1000;
+let data = null, tab = 'top';
+try { tab = localStorage.getItem('tab') || 'top'; } catch {}
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ago = (ts) => {
+  if (!ts) return '';
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return m + ' min ago';
+  const h = Math.round(m / 60);
+  return h < 24 ? h + ' h ago' : Math.round(h / 24) + ' d ago';
+};
+const item = (i, withSummary) => {
+  const href = /^https?:\/\//.test(i.link) ? i.link : '#';
+  const fresh = Date.now() - i.ts < 60 * 60000 ? '<span class="new">NEW</span> · ' : '';
+  return `<a class="item" href="${esc(href)}" target="_blank" rel="noopener">
+    <div class="t">${esc(i.title)}</div>
+    ${withSummary && i.summary ? `<div class="sum">${esc(i.summary)}</div>` : ''}
+    <div class="s">${fresh}${esc(i.source)} · ${ago(i.ts)}</div></a>`;
+};
+
+function renderTabs() {
+  const list = [{ id: 'top', name: 'Top' }, ...(data?.topics || [])];
+  $('#tabs').innerHTML = list.map((t) => `<button data-id="${esc(t.id)}" class="${t.id === tab ? 'on' : ''}">${esc(t.name)}</button>`).join('');
+}
+
+function render() {
+  if (!data) return;
+  if (tab !== 'top' && !data.topics.some((t) => t.id === tab)) tab = 'top';
+  renderTabs();
+  let html = '';
+  if (data.breaking?.length) {
+    html += `<section class="breaking"><h2>● Breaking / latest</h2>${data.breaking.slice(0, tab === 'top' ? 5 : 3).map((i) => item(i)).join('')}</section>`;
+  }
+  if (tab === 'top') {
+    for (const t of data.topics) {
+      if (!t.items.length) continue;
+      html += `<h2 class="sec">${esc(t.name)} <button data-id="${esc(t.id)}">More ›</button></h2>`;
+      html += t.items.slice(0, 4).map((i) => item(i)).join('');
+    }
+  } else {
+    const t = data.topics.find((x) => x.id === tab);
+    html += t.items.length ? t.items.map((i) => item(i, true)).join('') : '<div class="empty">No stories in the last 48 hours.</div>';
+  }
+  $('#main').innerHTML = html || '<div class="empty">No stories yet.</div>';
+  updateStatus();
+}
+
+function updateStatus() {
+  if (data) $('#status').textContent = 'Updated ' + ago(data.updated) + (navigator.onLine ? '' : ' · offline');
+}
+
+async function load() {
+  $('#refresh').classList.add('spin');
+  try {
+    const res = await fetch('news.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+    render();
+  } catch (e) {
+    $('#status').textContent = data ? 'Refresh failed · showing saved news' : 'Could not load news';
+  } finally {
+    $('#refresh').classList.remove('spin');
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  tab = b.dataset.id;
+  try { localStorage.setItem('tab', tab); } catch {}
+  render();
+  window.scrollTo(0, 0);
+});
+$('#refresh').addEventListener('click', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);
+setInterval(updateStatus, 30000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+load();
+</script>
+</body>
+</html>
